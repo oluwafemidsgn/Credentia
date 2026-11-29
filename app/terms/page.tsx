@@ -6,6 +6,7 @@ import {
   P,
   Bullets,
   Callout,
+  DataTable,
 } from "../components/LegalShell";
 
 export const revalidate = 30;
@@ -39,7 +40,7 @@ export default function TermsOfUse() {
     <LegalShell
       eyebrow="Legal"
       title="Terms of use"
-      lastUpdated="June 20, 2026"
+      lastUpdated="November 29, 2026"
       toc={toc}
       intro={
         <p>
@@ -244,6 +245,16 @@ export default function TermsOfUse() {
         <P>
           We recommend checking back occasionally, especially if you use the site regularly.
         </P>
+        <DataTable
+          head={["Date", "What changed"]}
+          rows={[
+            [
+              "29 Nov 2026",
+              "Added this change log and a link to the new cookie policy. Checklist pages now show when each one was last verified against its official source.",
+            ],
+            ["20 Jun 2026", "First published version."],
+          ]}
+        />
       </Section>
 
       <Section id="law" number={12} title="Governing law and jurisdiction">
