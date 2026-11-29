@@ -7,6 +7,9 @@
 // Needs .env.local with NEXT_PUBLIC_SANITY_PROJECT_ID, NEXT_PUBLIC_SANITY_DATASET
 // and SANITY_API_WRITE_TOKEN, same as the other scripts in this folder.
 //
+// Document titles matched against the live content on 29 Nov 2026
+// (public Sanity read): each fee sits on a "Payment receipt" document.
+//
 // Only fees and times confirmed on an official page on 29 Nov 2026 are changed.
 // Anything still unconfirmed (NIN fee, marriage fee, Lands Bureau totals, JAMB
 // UTME, Tax ID page) is left alone and listed at the end.
@@ -60,32 +63,38 @@ const LICENCE_META = {
 const JOBS = [
   {
     slug: "international-passport-new",
-    docs: [{ match: /passport|application|fee|payment/i, costOnly: true, set: { cost: PASSPORT_COST, time: "About 42 days from enrolment" } }],
+    docs: [
+      { match: /^payment receipt/i, set: { cost: PASSPORT_COST } },
+      { match: /^biometric/i, set: { time: "Same day appointment. Passport ready in about 42 days from capture" } },
+    ],
     meta: PASSPORT_META,
   },
   {
     slug: "international-passport-renewal",
-    docs: [{ match: /passport|application|fee|payment/i, costOnly: true, set: { cost: PASSPORT_COST, time: "About 21 days from enrolment" } }],
+    docs: [
+      { match: /^payment receipt/i, set: { cost: PASSPORT_COST } },
+      { match: /^biometric/i, set: { time: "Same day. Passport ready in about 21 days from capture" } },
+    ],
     meta: PASSPORT_META,
   },
   {
     slug: "passport-new-renewal",
-    docs: [{ match: /passport|application|fee|payment/i, costOnly: true, set: { cost: PASSPORT_COST, time: "New: about 42 days. Renewal: about 21 days, from enrolment" } }],
+    docs: [{ match: /^payment receipt/i, set: { cost: PASSPORT_COST + ". New passport ready in about 42 days from capture, renewal about 21 days" } }],
     meta: PASSPORT_META,
   },
   {
     slug: "child-international-passport",
-    docs: [{ match: /passport|application|fee|payment/i, costOnly: true, set: { cost: PASSPORT_COST, time: "About 42 days from enrolment" } }],
+    docs: [{ match: /^payment receipt/i, set: { cost: PASSPORT_COST } }],
     meta: { ...PASSPORT_META, trustScore: 85, verificationNote: PASSPORT_META.verificationNote + " Child-specific consent rules still to check on the NIS portal." },
   },
   {
     slug: "drivers-license-first-time",
-    docs: [{ match: /licen[cs]e|fee|payment/i, costOnly: true, set: { cost: LICENCE_COST } }],
+    docs: [{ match: /^payment receipt/i, set: { cost: LICENCE_COST } }],
     meta: LICENCE_META,
   },
   {
     slug: "drivers-license-renewal",
-    docs: [{ match: /licen[cs]e|fee|payment|renewal/i, costOnly: true, set: { cost: LICENCE_COST } }],
+    docs: [{ match: /^payment receipt/i, set: { cost: LICENCE_COST } }],
     meta: LICENCE_META,
   },
   {
@@ -134,7 +143,7 @@ for (const job of JOBS) {
 
   for (const rule of job.docs ?? []) {
     const targets = (doc.documents ?? []).filter(
-      (d) => rule.match.test(d.title ?? "") && (!rule.costOnly || /₦|N\s?\d|\d,\d{3}/.test(d.cost ?? ""))
+      (d) => rule.match.test(d.title ?? "")
     );
     if (targets.length === 0) console.log(`  ⚠ no document matched ${rule.match}; fix by hand in Studio`);
     for (const t of targets) {
