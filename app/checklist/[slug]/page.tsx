@@ -29,8 +29,8 @@ function formatVerified(iso: string) {
   return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 }
 
-/* Shows when this checklist was last checked against its official source.
-   Unverified pages say so plainly instead of hiding it. */
+/* Shown inline in the hero meta row: when this checklist was last checked
+   against its official source. Unverified pages say so plainly. */
 function VerifiedBadge({
   lastVerified,
   trustScore,
@@ -42,36 +42,28 @@ function VerifiedBadge({
 }) {
   if (!lastVerified) {
     return (
-      <p className="inline-flex w-fit items-center gap-2 bg-white/70 rounded-full px-3 py-1 text-[#505050] text-[10px] sm:text-[12px] md:text-[13px]">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#b0b0b0] shrink-0" />
-        Not yet checked against the official source. Confirm fees with the office before you pay.
-      </p>
+      <span title="Not yet checked against the official source. Confirm fees with the office before you pay.">
+        Not yet verified
+      </span>
     );
   }
-  return (
-    <p className="inline-flex w-fit flex-wrap items-center gap-x-2 gap-y-1 bg-white/80 rounded-full px-3 py-1 text-[#232323] text-[10px] sm:text-[12px] md:text-[13px]">
-      <span className="w-1.5 h-1.5 rounded-full bg-[#1f9d55] shrink-0" />
-      <span>Last verified {formatVerified(lastVerified)}</span>
-      {typeof trustScore === "number" && (
-        <>
-          <span className="w-1 h-1 rounded-full bg-[#505050] shrink-0" />
-          <span>Trust score {trustScore}/100</span>
-        </>
-      )}
-      {officialSource && (
-        <>
-          <span className="w-1 h-1 rounded-full bg-[#505050] shrink-0" />
-          <a
-            href={officialSource}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-2 hover:text-[#6F00ED]"
-          >
-            Official source
-          </a>
-        </>
-      )}
-    </p>
+  const label = `Verified ${formatVerified(lastVerified)}${typeof trustScore === "number" ? ` · ${trustScore}/100` : ""}`;
+  return officialSource ? (
+    <a
+      href={officialSource}
+      target="_blank"
+      rel="noopener noreferrer"
+      title="Open the official source this checklist was checked against"
+      className="inline-flex items-center gap-1.5 underline underline-offset-2 hover:opacity-80"
+    >
+      <span className="w-1.5 h-1.5 rounded-full bg-[#1f7a46] shrink-0" />
+      {label}
+    </a>
+  ) : (
+    <span className="inline-flex items-center gap-1.5">
+      <span className="w-1.5 h-1.5 rounded-full bg-[#1f7a46] shrink-0" />
+      {label}
+    </span>
   );
 }
 
@@ -214,12 +206,13 @@ export default async function ChecklistPage({
               <span>Updated {checklist.updatedDate}</span>
               <span className="w-1 h-1 rounded-full bg-[#505050] shrink-0 hidden sm:block" />
               <span className="hidden sm:inline">{checklist.location}</span>
+              <span className="w-1 h-1 rounded-full bg-[#505050] shrink-0" />
+              <VerifiedBadge
+                lastVerified={checklist.lastVerified}
+                trustScore={checklist.trustScore}
+                officialSource={checklist.officialSource}
+              />
             </div>
-            <VerifiedBadge
-              lastVerified={checklist.lastVerified}
-              trustScore={checklist.trustScore}
-              officialSource={checklist.officialSource}
-            />
           </div>
         </div>
       </div>
