@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CookieSettingsButton } from "./CookieConsent";
 
 export default function Footer() {
   return (
@@ -108,6 +109,10 @@ export default function Footer() {
             <Link href="/terms" className="text-[#505050] hover:text-[#292929] transition-colors">
               Terms
             </Link>
+            <Link href="/cookies" className="text-[#505050] hover:text-[#292929] transition-colors">
+              Cookies
+            </Link>
+            <CookieSettingsButton className="text-[#505050] hover:text-[#292929] transition-colors" />
             <span className="text-[#505050]">Clear. Accurate. Free.</span>
           </div>
         </div>

@@ -27,7 +27,7 @@ const toc = [
   { id: "your-rights", label: "5. Your rights" },
   { id: "retention", label: "6. How long we keep data" },
   { id: "children", label: "7. Children's privacy" },
-  { id: "changes", label: "8. Changes to this policy" },
+  { id: "changes", label: "8. Changes and change log" },
   { id: "contact", label: "9. Contact & complaints" },
 ];
 
@@ -38,7 +38,7 @@ export default function PrivacyPolicy() {
     <LegalShell
       eyebrow="Privacy"
       title="Privacy policy"
-      lastUpdated="June 20, 2026"
+      lastUpdated="November 29, 2026"
       toc={toc}
       intro={
         <>
@@ -153,62 +153,51 @@ export default function PrivacyPolicy() {
           cookies on your device.
         </P>
         <DataTable
-          head={["Service", "What it does", "Cookie type"]}
+          head={["Service", "What it does", "Cookies"]}
           rows={[
             [
-              "Analytics (Google or Vercel Analytics)",
-              "Tracks aggregate, anonymised site usage",
-              "Analytics cookie",
+              "Vercel Web Analytics",
+              "Counts page views and visits in total",
+              "None",
             ],
             [
-              "Google AdSense",
-              "Displays advertising to support the site",
-              "Advertising cookie, personalised",
+              "Microsoft Clarity",
+              "Anonymised clicks and scrolling, so we can fix confusing pages",
+              "Yes, only after you click Accept all",
             ],
             [
-              "Supabase",
-              "Stores flag submissions and backend data",
-              "Functional (server-side only)",
+              "Vercel",
+              "Hosts the site",
+              "None on your device",
             ],
             [
               "Sanity",
-              "Manages our content (checklists, blog posts)",
-              "No user-facing cookies",
+              "Stores our checklists and blog posts",
+              "None on your device",
+            ],
+            [
+              "Resend",
+              "Sends emails when you use the contact, contribute or resource forms",
+              "None",
+            ],
+            [
+              "Paystack",
+              "Processes support payments on the jollof page",
+              "Set by Paystack on its own checkout",
             ],
           ]}
         />
         <Callout>
-          <strong className="font-medium text-[#232323]">On advertising cookies:</strong> If we
-          display Google AdSense ads, Google may use cookies to show you relevant ads based on your
-          browsing history across the web. You can manage this at{" "}
-          <a
-            href="https://google.com/settings/ads"
-            target="_blank"
-            rel="noopener noreferrer"
+          Full details, including every cookie name and how long it lasts, are in our{" "}
+          <Link
+            href="/cookies"
             className="font-medium text-[#351459] underline decoration-[#ccbaf8] underline-offset-2 hover:text-[#ccbaf8] transition-colors"
           >
-            google.com/settings/ads
-          </a>{" "}
-          or opt out entirely using the{" "}
-          <a
-            href="https://tools.google.com/dlpage/gaoptout"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-[#351459] underline decoration-[#ccbaf8] underline-offset-2 hover:text-[#ccbaf8] transition-colors"
-          >
-            Google opt-out plugin
-          </a>
-          .
+            cookie policy
+          </Link>
+          . We do not run ad-network cookies today. If we add advertising we will ask for consent
+          first and update both pages.
         </Callout>
-        <Callout>
-          <strong className="font-medium text-[#232323]">On analytics cookies:</strong> You can
-          prevent analytics tracking by enabling &ldquo;Do Not Track&rdquo; in your browser, using
-          a browser extension like uBlock Origin, or adjusting your cookie preferences if we have a
-          cookie consent banner.
-        </Callout>
-        <P>
-          We do not use cookies for any purpose beyond what the services above require to function.
-        </P>
       </Section>
 
       <Section id="sharing" number={4} title="Who we share your data with">
@@ -219,16 +208,20 @@ export default function PrivacyPolicy() {
         <Bullets
           items={[
             <>
-              <strong className="font-medium text-[#232323]">Google:</strong> Analytics and
-              advertising data
+              <strong className="font-medium text-[#232323]">Microsoft Clarity:</strong>{" "}
+              anonymised usage data, only if you accept optional cookies
             </>,
             <>
-              <strong className="font-medium text-[#232323]">Supabase:</strong> Flag submissions
-              and backend functionality
+              <strong className="font-medium text-[#232323]">Vercel:</strong> hosting and
+              cookieless page-view counts
             </>,
             <>
-              <strong className="font-medium text-[#232323]">Sanity:</strong> Content management
-              (no personal user data is stored here)
+              <strong className="font-medium text-[#232323]">Sanity:</strong> our content, and the
+              email address you give when you download a resource
+            </>,
+            <>
+              <strong className="font-medium text-[#232323]">Resend and Slack:</strong> deliver
+              form messages (contact, contribute, resource requests) to the Credentia team
             </>,
             <>
               <strong className="font-medium text-[#232323]">Paystack (or similar):</strong>{" "}
@@ -242,8 +235,8 @@ export default function PrivacyPolicy() {
         <Bullets
           items={[
             "Sell your personal data to any party",
-            "Share your data with agents, advertisers (beyond Google's standard mechanisms), or marketing lists",
-            "Transfer your data outside of Nigeria except where the services above require it (e.g. Google and Supabase infrastructure may be hosted outside Nigeria; we only use providers that comply with applicable data protection standards)",
+            "Share your data with agents, advertisers or marketing lists",
+            "Transfer your data outside of Nigeria except where the services above require it (Vercel, Sanity, Microsoft, Resend and Slack may host data outside Nigeria; we only use providers that comply with applicable data protection standards)",
           ]}
         />
       </Section>
@@ -313,7 +306,7 @@ export default function PrivacyPolicy() {
           rows={[
             [
               "Analytics data",
-              "As per the analytics provider's own policy (typically up to 26 months for Google Analytics)",
+              "Vercel Web Analytics keeps aggregate counts only. Microsoft Clarity (only if you accept) keeps recordings and heatmaps under Microsoft's own retention policy, about 30 days for recordings (verify)",
             ],
             [
               "Flag submissions",
@@ -337,12 +330,22 @@ export default function PrivacyPolicy() {
         </P>
       </Section>
 
-      <Section id="changes" number={8} title="Changes to this policy">
+      <Section id="changes" number={8} title="Changes and change log">
         <P>
           We will update the &ldquo;last updated&rdquo; date at the top of this page if this policy
           changes materially. We will not begin collecting new categories of personal data without
           updating this page first.
         </P>
+        <DataTable
+          head={["Date", "What changed"]}
+          rows={[
+            [
+              "29 Nov 2026",
+              "Cookies section now lists the tools we actually use (Vercel Web Analytics, Microsoft Clarity, Vercel, Sanity, Resend, Paystack). Removed Google Analytics, AdSense and Supabase, which the site does not use. Clarity now waits for consent. Linked the new cookie policy. Added this change log.",
+            ],
+            ["20 Jun 2026", "First published version."],
+          ]}
+        />
       </Section>
 
       <Section id="contact" number={9} title="Contact and complaints">

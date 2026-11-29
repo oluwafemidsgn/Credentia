@@ -23,6 +23,58 @@ export async function generateStaticParams() {
   return slugs.map((slug) => ({ slug }));
 }
 
+function formatVerified(iso: string) {
+  const d = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+/* Shows when this checklist was last checked against its official source.
+   Unverified pages say so plainly instead of hiding it. */
+function VerifiedBadge({
+  lastVerified,
+  trustScore,
+  officialSource,
+}: {
+  lastVerified: string | null;
+  trustScore: number | null;
+  officialSource: string | null;
+}) {
+  if (!lastVerified) {
+    return (
+      <p className="inline-flex w-fit items-center gap-2 bg-white/70 rounded-full px-3 py-1 text-[#505050] text-[10px] sm:text-[12px] md:text-[13px]">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#b0b0b0] shrink-0" />
+        Not yet checked against the official source. Confirm fees with the office before you pay.
+      </p>
+    );
+  }
+  return (
+    <p className="inline-flex w-fit flex-wrap items-center gap-x-2 gap-y-1 bg-white/80 rounded-full px-3 py-1 text-[#232323] text-[10px] sm:text-[12px] md:text-[13px]">
+      <span className="w-1.5 h-1.5 rounded-full bg-[#1f9d55] shrink-0" />
+      <span>Last verified {formatVerified(lastVerified)}</span>
+      {typeof trustScore === "number" && (
+        <>
+          <span className="w-1 h-1 rounded-full bg-[#505050] shrink-0" />
+          <span>Trust score {trustScore}/100</span>
+        </>
+      )}
+      {officialSource && (
+        <>
+          <span className="w-1 h-1 rounded-full bg-[#505050] shrink-0" />
+          <a
+            href={officialSource}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2 hover:text-[#6F00ED]"
+          >
+            Official source
+          </a>
+        </>
+      )}
+    </p>
+  );
+}
+
 function BlogCard({
   type,
   readTime,
@@ -163,6 +215,11 @@ export default async function ChecklistPage({
               <span className="w-1 h-1 rounded-full bg-[#505050] shrink-0 hidden sm:block" />
               <span className="hidden sm:inline">{checklist.location}</span>
             </div>
+            <VerifiedBadge
+              lastVerified={checklist.lastVerified}
+              trustScore={checklist.trustScore}
+              officialSource={checklist.officialSource}
+            />
           </div>
         </div>
       </div>

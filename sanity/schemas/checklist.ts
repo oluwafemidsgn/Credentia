@@ -40,6 +40,34 @@ export const checklistSchema = defineType({
       description: "Displayed as-is e.g. May 2026",
     }),
     defineField({
+      name: "lastVerified",
+      title: "Last verified",
+      type: "date",
+      description:
+        "The date someone last checked this checklist against its official source. Shown on the page. Leave empty if it has not been checked.",
+    }),
+    defineField({
+      name: "trustScore",
+      title: "Trust score (0 to 100)",
+      type: "number",
+      description:
+        "From the Credentia trust rubric. 85 or more can publish. Shown on the page next to the last verified date.",
+      validation: (r) => r.min(0).max(100).integer(),
+    }),
+    defineField({
+      name: "officialSource",
+      title: "Official source",
+      type: "url",
+      description: "The government page, gazette or circular this checklist was checked against.",
+    }),
+    defineField({
+      name: "verificationNote",
+      title: "Verification note (internal)",
+      type: "text",
+      rows: 2,
+      description: "What was checked and what is still unconfirmed. Not shown on the site.",
+    }),
+    defineField({
       name: "sortedCount",
       title: "Documents Sorted / Verified",
       type: "number",

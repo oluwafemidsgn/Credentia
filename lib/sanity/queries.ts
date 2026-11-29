@@ -37,6 +37,11 @@ export type SanityChecklist = {
   /** Real last-modified timestamp from Sanity — used for sorting/filtering. */
   updatedAt: string;
   sortedCount: number;
+  /** ISO date (YYYY-MM-DD) of the last check against the official source. */
+  lastVerified: string | null;
+  /** Trust rubric score, 0 to 100. */
+  trustScore: number | null;
+  officialSource: string | null;
   category: {
     label: string;
     id: string;
@@ -92,6 +97,9 @@ const checklistFields = `
   updatedDate,
   "updatedAt": _updatedAt,
   sortedCount,
+  lastVerified,
+  trustScore,
+  officialSource,
   category-> {
     label,
     "id": id.current,
